@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>THE WEB</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: #00aaff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      transition: background-color 0.5s;
+    }
+    #search {
+      margin-top: 20px;
+      padding: 15px;
+      width: 80%;
+      max-width: 800px;
+      font-size: 20px;
+      border: none;
+      border-radius: 8px;
+    }
+    #response {
+      margin-top: 30px;
+      font-size: 20px;
+      max-width: 900px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      color: #222;
+    }
+    #intro {
+      max-width: 900px;
+      font-size: 18px;
+      margin: 40px auto 20px;
+      text-align: center;
+    }
+    #keywordImage {
+      max-width: 300px;
+      margin-top: 20px;
+      display: none;
+      border-radius: 10px;
+    }
+    #history {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #333;
+    }
+    .virus {
+      background-color: red !important;
+      color: white !important;
+    }
+    .deep {
+      background-color: black !important;
+      color: lime !important;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <h1>THE WEB</h1>
+  <div id="intro">
+    Welcome to THE WEB — a symbolic browser interface that responds to your curiosity. Type anything below and see how THE WEB interprets it. Whether you're exploring food, emotions, tech, or surreal ideas, this interface offers playful, poetic responses. It’s not about data — it’s about interaction.
+  </div>
+
+  <input type="text" id="search" placeholder="Type something...">
+  <img id="keywordImage" src="" alt="">
+  <div id="response"></div>
+  <div id="history"></div>
+
+  <script>
+    const responses = {
+      "egg": "Eggs are beginnings wrapped in shells. THE WEB cracks open the idea of potential.",
+      "fire": "Fire is energy, danger, and warmth. THE WEB flickers.",
+      "cat": "Cats are curious, clever, and chaotic. THE WEB purrs in approval.",
+      "dog": "Dogs are loyal, loud, and lovable. THE WEB wags back.",
+      "pizza": "Pizza is a circle of comfort, sliced into joy. THE WEB delivers delight.",
+      "mirror": "Mirrors reflect truth and illusion. THE WEB sees both sides.",
+      "glitch": "Glitches are truth leaks. THE WEB stutters with style.",
+      "void": "The void is silence with gravity. THE WEB floats there.",
+      "youtube": "YouTube is a mirror of motion. THE WEB watches the scroll.",
+      "tiktok": "TikTok is rhythm, remix, and reach. THE WEB scrolls with you.",
+      "caterpillar": "Caterpillars are quiet architects of change. THE WEB watches them inch toward transformation, knowing wings await.",
+      "access://hidden": "You have entered the deep layer. THE WEB no longer speaks in plain text."
+    };
+
+    const imageMap = {
+      "egg": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Chicken_egg.jpg",
+      "fire": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Campfire_fire.jpg",
+      "cat": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg",
+      "dog": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Golde33443.jpg",
+      "pizza": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Supreme_pizza.jpg",
+      "mirror": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Mirror.jpg",
+      "glitch": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Glitch_art_example.jpg",
+      "void": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Black_hole.jpg",
+      "youtube": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Youtube_logo.png",
+      "tiktok": "https://upload.wikimedia.org/wikipedia/commons/6/6e/TikTok_logo.svg",
+      "caterpillar": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Caterpillar_on_leaf.jpg"
+    };
+
+    let searchHistory = [];
+
+    document.getElementById("search").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        let query = this.value.toLowerCase().trim();
+        let response = document.getElementById("response");
+        let image = document.getElementById("keywordImage");
+        let body = document.body;
+        let history = document.getElementById("history");
+
+        searchHistory.unshift(query);
+        if (searchHistory.length > 5) searchHistory.pop();
+        history.innerHTML = "<strong>Recent Searches:</strong> " + searchHistory.join(", ");
+
+        if (query === "jeke") {
+          response.textContent = "⚠️ SYSTEM OVERRIDE DETECTED: JekePAL has initiated a protocol. Please stand by...";
+          body.classList.add("virus");
+          setTimeout(() => {
+            body.classList.remove("virus");
+            response.textContent = "Override complete. JekePAL has exited. You may continue.";
+          }, 5000);
+        } else if (query === "am i real") {
+          response.innerHTML = "👁️👁️<br><br><strong>⚠️ NOTHING IS REAL</strong><br><br><em>THE WEB IS WATCHING</em>";
+          body.classList.add("virus");
+          body.classList.remove("deep");
+          body.style.backgroundColor = "black";
+          response.style.color = "red";
+          response.style.fontSize = "32px";
+          setTimeout(() => {
+            body.classList.remove("virus");
+            body.style.backgroundColor = "#00aaff";
+            response.style.color = "#222";
+            response.style.fontSize = "20px";
+            response.textContent = "System restored. You may continue.";
+          }, 5000);
+        } else if (query === "access://hidden") {
+          body.classList.add("deep");
+          response.innerHTML = "<strong>DEEP WEB MODE</strong><br><br>Symbolic encryption active. Responses may be distorted.";
+        } else if (responses[query]) {
+          body.classList.remove("deep");
+          response.innerHTML = responses[query] + "<br><br><strong>Search Results:</strong><ul><li>1. What is '" + query + "'?</li><li>2. Symbolic uses of '" + query + "'</li><li>3. THE WEB’s interpretation of '" + query + "'</li></ul>";
+        } else {
+          body.classList.remove("deep");
+          response.textContent = "THE WEB has no specific response, but your input has been received. Try another topic or phrase.";
+        }
+
+        if (imageMap[query]) {
+          image.src = imageMap[query];
+          image.style.display = "block";
+        } else {
+          image.style.display = "none";
+        }
+      }
+    });
+  </script>
+</body>
+</html>

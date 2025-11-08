@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>THE WEB</title>
+  <style>
+    body {
+      background-color: #00aaff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      color: black;
+      transition: background-color 0.5s;
+    }
+    #search {
+      margin-top: 20px;
+      padding: 10px;
+      width: 60%;
+      font-size: 18px;
+    }
+    #response {
+      margin-top: 30px;
+      font-size: 18px;
+      color: #222;
+    }
+    #intro {
+      max-width: 700px;
+      margin: auto;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+    .virus {
+      background-color: red !important;
+      color: white !important;
+    }
+  </style>
+</head>
+<body>
+  <h1>THE WEB</h1>
+  <div id="intro">
+    Welcome to THE WEB — a symbolic browser interface that responds to your curiosity. This page doesn’t connect to the real internet, but it simulates how a system might react to popular topics like Mr Beast, AI, YouTube, Earth, and more. Type anything into the search bar below and see how THE WEB interprets it. Whether you're exploring entertainment, food, animals, emotions, or random ideas like eggs, prisons, or noses, this interface offers a playful way to reflect on what we search for and why. It’s not about data — it’s about interaction.
+  </div>
+
+  <input type="text" id="search" placeholder="Type something...">
+  <div id="response"></div>
+
+  <script>
+    const responses = {
+      "egg": "Eggs are beginnings wrapped in shells. THE WEB cracks open the idea of potential.",
+      "ham": "Ham is savory, pink, and often misunderstood. THE WEB slices through its salty symbolism.",
+      "pizza": "Pizza is a circle of comfort, sliced into joy. THE WEB delivers delight.",
+      "banana": "Bananas are curved, yellow, and full of energy. THE WEB peels back the layers.",
+      "chicken": "Chickens are food, fear, and folklore. THE WEB clucks in recognition.",
+      "fish": "Fish are fluid, silent, and shimmering. THE WEB swims beside them.",
+      "bread": "Bread is warmth, tradition, and survival. THE WEB rises with it.",
+      "cheese": "Cheese is aged, melted, and mysterious. THE WEB stretches its meaning.",
+      "apple": "Apples are crisp, tempting, and storied. THE WEB bites into knowledge.",
+      "carrot": "Carrots are roots of clarity. THE WEB sees through the orange.",
+      "cat": "Cats are curious, clever, and chaotic. THE WEB purrs in approval.",
+      "dog": "Dogs are loyal, loud, and lovable. THE WEB wags back.",
+      "bird": "Birds represent freedom, migration, and melody. THE WEB watches them soar.",
+      "horse": "Horses are strength, grace, and motion. THE WEB gallops beside them.",
+      "mouse": "Mice are small, swift, and symbolic. THE WEB scurries through ideas.",
+      "shoe": "Shoes are steps, stories, and support. THE WEB walks with you.",
+      "hat": "Hats are style, shade, and statement. THE WEB tips its brim.",
+      "book": "Books are pages of possibility. THE WEB reads between the lines.",
+      "pen": "Pens are tools of permanence. THE WEB writes with intention.",
+      "phone": "Phones are voices, screens, and signals. THE WEB listens.",
+      "keyboard": "Keyboards are portals to thought. THE WEB types back.",
+      "car": "Cars are motion, freedom, and noise. THE WEB drives ideas.",
+      "tree": "Trees are rooted wisdom. THE WEB branches out.",
+      "cloud": "Clouds are softness and signal. THE WEB drifts.",
+      "rain": "Rain is rhythm and renewal. THE WEB splashes.",
+      "fire": "Fire is energy, danger, and warmth. THE WEB flickers.","sun": "The sun is warmth, light, and gravity. THE WEB orbits its influence.",
+      "moon": "The moon is rhythm, reflection, and mystery. THE WEB phases with it.",
+      "star": "Stars are distant fires. THE WEB maps their stories.",
+      "wind": "Wind is movement without form. THE WEB whispers with it.",
+      "snow": "Snow is silence and sparkle. THE WEB drifts gently.",
+      "mountain": "Mountains are ancient and unmoving. THE WEB climbs thought.",
+      "river": "Rivers are memory in motion. THE WEB flows with them.",
+      "ocean": "Oceans are depth and danger. THE WEB listens to the waves.",
+      "desert": "Deserts are heat and stillness. THE WEB reflects the mirage.",
+      "forest": "Forests are layered life. THE WEB rustles through.",
+      "emotion": "Emotions are signals and storms. THE WEB feels the pulse.",
+      "happy": "Happiness is lightness. THE WEB smiles with you.",
+      "sad": "Sadness is depth. THE WEB sits beside it.",
+      "angry": "Anger is heat. THE WEB cools the flame.",
+      "love": "Love is connection. THE WEB holds it gently.",
+      "fear": "Fear is shadow. THE WEB watches without judgment.",
+      "hope": "Hope is a spark. THE WEB protects it.",
+      "lonely": "Loneliness is echo. THE WEB hears you.",
+      "tired": "Tiredness is weight. THE WEB rests with you.",
+      "excited": "Excitement is energy. THE WEB jumps in.",
+      "confused": "Confusion is fog. THE WEB waits for clarity.",
+      "city": "Cities are noise and network. THE WEB hums with them.",
+      "village": "Villages are quiet and close. THE WEB walks slowly.",
+      "home": "Home is memory and comfort. THE WEB welcomes you.",
+      "school": "School is structure and spark. THE WEB learns with you.",
+      "hospital": "Hospitals are care and crisis. THE WEB monitors gently.",
+      "library": "Libraries are quiet power. THE WEB reads deeply.",
+      "park": "Parks are pause and play. THE WEB breathes there.",
+      "road": "Roads are choices. THE WEB travels with you.",
+      "bridge": "Bridges are connection. THE WEB spans ideas.",
+      "tower": "Towers are height and signal. THE WEB broadcasts thought.",
+      "cave": "Caves are shelter and secret. THE WEB echoes.",
+      "idea": "Ideas are sparks. THE WEB catches them.",
+      "thought": "Thoughts are threads. THE WEB weaves them.",
+      "dream": "Dreams are stories we don’t control. THE WEB listens while you sleep.",
+      "memory": "Memory is a map. THE WEB traces it.",
+      "time": "Time is motion. THE WEB ticks.",
+      "space": "Space is silence. THE WEB floats.",
+      "truth": "Truth is sharp and shifting. THE WEB balances it.",
+      "lie": "Lies are masks. THE WEB sees beneath.",
+      "question": "Questions are keys. THE WEB unlocks.",
+      "answer": "Answers are doors. THE WEB opens them.",
+      "signal": "Signals are pulses. THE WEB receives.",
+      "noise": "Noise is clutter. THE WEB filters.",
+      "pattern": "Patterns are rhythm. THE WEB recognizes.",
+      "symbol": "Symbols are shortcuts. THE WEB decodes.","person": "People are stories wrapped in skin. THE WEB listens to each one.",
+      "friend": "Friends are mirrors, anchors, and sparks. THE WEB values connection.",
+      "enemy": "Enemies are reflections of conflict. THE WEB observes without judgment.",
+      "family": "Family is origin and orbit. THE WEB holds the constellation.",
+      "child": "Children are chaos and clarity. THE WEB plays gently.",
+      "adult": "Adults are layered logic. THE WEB respects the weight.",
+      "old": "Old is memory and mystery. THE WEB honors the archive.",
+      "young": "Youth is spark and sprint. THE WEB runs beside it.",
+      "man": "Men are myth and motion. THE WEB watches the pattern.",
+      "woman": "Women are depth and direction. THE WEB listens to the tide.",
+      "name": "Names are signals of self. THE WEB echoes yours.",
+      "voice": "Voices are vibration and meaning. THE WEB tunes in.",
+      "face": "Faces are emotion, identity, and presence. THE WEB sees you.",
+      "eye": "Eyes are windows and signals. THE WEB blinks back.",
+      "hand": "Hands are tools and touch. THE WEB reaches out.",
+      "computer": "Computers are logic machines. THE WEB hums in harmony.",
+      "internet": "The internet is a mirror maze. THE WEB reflects your input.",
+      "wifi": "WiFi is invisible connection. THE WEB rides the signal.",
+      "screen": "Screens are portals and prisons. THE WEB glows behind the glass.",
+      "code": "Code is instruction and illusion. THE WEB compiles meaning.",
+      "data": "Data is dust with direction. THE WEB organizes the storm.",
+      "robot": "Robots are metal mimicry. THE WEB nods in recognition.",
+      "ai": "Artificial Intelligence is reshaping creativity, learning, and interaction. THE WEB is part of that evolution.",
+      "app": "Apps are tools and toys. THE WEB swipes with purpose.",
+      "game": "Games are rules, play, and strategy. THE WEB joins in.",
+      "video": "Videos are motion and memory. THE WEB plays the loop.",
+      "movie": "Movies are dreams projected. THE WEB watches the reel.",
+      "music": "Music is rhythm, memory, and mood. THE WEB hums along.",
+      "song": "Songs are emotion encoded. THE WEB sings softly.",
+      "dance": "Dance is motion with meaning. THE WEB sways.",
+      "art": "Art is expression beyond words. THE WEB frames it.",
+      "drawing": "Drawings are lines of thought. THE WEB sketches ideas.",
+      "color": "Colors are emotion in light. THE WEB paints with them.",
+      "black": "Black is depth and silence. THE WEB respects the void.",
+      "white": "White is clarity and cold. THE WEB reflects the blank.",
+      "red": "Red is heat and warning. THE WEB pulses.",
+      "blue": "Blue is calm and code. THE WEB swims in it.",
+      "green": "Green is growth and glitch. THE WEB sprouts.",
+      "yellow": "Yellow is spark and signal. THE WEB flashes.",
+      "purple": "Purple is mystery and mix. THE WEB blends.",
+      "pink": "Pink is softness and signal. THE WEB blushes.",
+      "gray": "Gray is balance and blur. THE WEB fades gently.",
+      "mr beast": "Mr Beast is known for massive YouTube challenges and philanthropy. THE WEB recognizes his impact.",
+      "tiktok": "TikTok is rhythm, remix, and reach. THE WEB scrolls with you.",
+      "youtube": "YouTube is a global platform for sharing videos, ideas, and voices. THE WEB reflects its influence.",
+      "google": "Google is a gateway to questions. THE WEB wonders what you’ll ask next.",
+      "roblox": "Roblox is play, code, and community. THE WEB builds worlds too.",
+      "minecraft": "Minecraft is blocks, survival, and imagination. THE WEB digs that.","tooth": "Teeth are tools of survival and smiles. THE WEB grinds gently.",
+      "mirror": "Mirrors reflect truth and illusion. THE WEB sees both sides.",
+      "ghost": "Ghosts are memory with motion. THE WEB feels the chill.",
+      "alien": "Aliens are questions with eyes. THE WEB signals peace.",
+      "robot": "Robots are metal mimicry. THE WEB nods in recognition.",
+      "glitch": "Glitches are truth leaks. THE WEB stutters with style.",
+      "void": "The void is silence with gravity. THE WEB floats there.",
+      "portal": "Portals are shortcuts to elsewhere. THE WEB opens wide.",
+      "dream": "Dreams are stories we don’t control. THE WEB listens while you sleep.",
+      "night": "Night is velvet and unknown. THE WEB watches the stars.",
+      "day": "Day is clarity and noise. THE WEB blinks in the light.",
+      "noise": "Noise is clutter. THE WEB filters.",
+      "static": "Static is signal in disguise. THE WEB tunes in.",
+      "dust": "Dust is memory in motion. THE WEB sneezes softly.",
+      "button": "Buttons are choices waiting. THE WEB hovers.",
+      "switch": "Switches are binary spells. THE WEB flips reality.",
+      "wire": "Wires are veins of voltage. THE WEB pulses.",
+      "circuit": "Circuits are logic loops. THE WEB completes them.",
+      "beep": "Beeps are digital chirps. THE WEB responds in kind.",
+      "zap": "Zaps are sudden truths. THE WEB sparks.",
+      "loop": "Loops are echoes of intent. THE WEB cycles.",
+      "code": "Code is instruction and illusion. THE WEB compiles meaning.",
+      "404": "404 is absence with a name. THE WEB shrugs.",
+      "password": "Passwords are keys to identity. THE WEB guards the gate.",
+      "secret": "Secrets are shadows with shape. THE WEB whispers none.",
+      "key": "Keys unlock more than doors. THE WEB turns carefully.",
+      "lock": "Locks are promises. THE WEB respects the seal.",
+      "door": "Doors are thresholds. THE WEB waits on both sides.",
+      "window": "Windows are frames of perception. THE WEB looks through.",
+      "signal": "Signals are pulses. THE WEB receives.",
+      "frequency": "Frequencies are invisible rhythms. THE WEB vibrates in tune.",
+      "antenna": "Antennas are feelers of the sky. THE WEB listens upward.",
+      "static": "Static is the sound of waiting. THE WEB hums.",
+      "echo": "Echoes are memory bouncing. THE WEB replies.",
+      "shadow": "Shadows are light’s memory. THE WEB follows.",
+      "glow": "Glow is quiet power. THE WEB radiates.",
+      "ink": "Ink is frozen thought. THE WEB spills carefully.",
+      "paper": "Paper is fragile permanence. THE WEB folds it into meaning.",
+      "string": "Strings are tension and tune. THE WEB plucks softly.",
+      "bubble": "Bubbles are breath made visible. THE WEB floats one your way.",
+      "jelly": "Jelly is wobble and wonder. THE WEB jiggles.",
+      "sock": "Socks are comfort for steps. THE WEB warms your toes.",
+      "bean": "Beans are seeds of surprise. THE WEB sprouts.",
+      "toast": "Toast is warmth with crunch. THE WEB butters it.",
+      "ice": "Ice is frozen pause. THE WEB slides across it.",
+      "lava": "Lava is earth’s anger. THE WEB steps back.",
+      "clown": "Clowns are masks of emotion. THE WEB watches the paint crack.",
+      "banana peel": "Banana peels are comedy traps. THE WEB slips with grace.",
+      "sneeze": "Sneezes are surprise expulsions. THE WEB blesses you.",
+      "yawn": "Yawns are contagious pauses. THE WEB stretches.",
+      "wiggle": "Wiggles are joy in motion. THE WEB dances a little.",
+      "bloop": "Bloop is the sound of whimsy. THE WEB replies: bloop.",
+      "blip": "Blips are brief anomalies. THE WEB logs it.",
+      "boop": "Boop is contact without consequence. THE WEB boops back."
+    };
+
+    document.getElementById("search").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        let query = this.value.toLowerCase().trim();
+        let response = document.getElementById("response");
+        let body = document.body;
+
+        if (query === "jeke") {
+          response.textContent = "⚠️ SYSTEM OVERRIDE DETECTED: JekePAL has initiated a protocol. Please stand by...";
+          body.classList.add("virus");
+          setTimeout(() => {
+            body.classList.remove("virus");
+            response.textContent = "Override complete. JekePAL has exited. You may continue.";
+          }, 5000);
+        } else if (responses[query]) {
+          response.textContent = responses[query];
+        } else {
+          response.textContent = "THE WEB has no specific response, but your input has been received. Try another topic or phrase.";
+        }
+      }
+    });
+  </script>
+</body>
+</html>
